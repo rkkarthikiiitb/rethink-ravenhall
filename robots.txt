@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /updates/_template.html
+
+Sitemap: https://rkkarthikiiitb.github.io/rethink-ravenhall/sitemap.xml
