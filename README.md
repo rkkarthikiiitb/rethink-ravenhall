@@ -36,7 +36,7 @@ assets/docs/          Letter template (.docx and .txt) and Cleanaway's MRL Centr
 1. Create a public repository on GitHub, ideally named **`rethink-ravenhall`**.
 2. Push this folder to it:
    ```bash
-   git remote add origin https://github.com/USERNAME/rethink-ravenhall.git
+   git remote add origin https://github.com/rkkarthikiiitb/rethink-ravenhall.git
    git branch -M main
    git push -u origin main
    ```
@@ -49,7 +49,7 @@ assets/docs/          Letter template (.docx and .txt) and Cleanaway's MRL Centr
 Every page includes the placeholder base URL `https://rkkarthikiiitb.github.io/rethink-ravenhall/` in its `<link rel="canonical">`, Open Graph and Twitter tags, in `sitemap.xml`, `robots.txt`, the share links on `get-involved.html` and the letter template. Find and replace it everywhere:
 
 ```bash
-grep -rl "USERNAME.github.io/rethink-ravenhall/" . | xargs sed -i 's#https://rkkarthikiiitb.github.io/rethink-ravenhall/#https://YOURNAME.github.io/rethink-ravenhall/#g'
+grep -rl "USERNAME.github.io/rethink-ravenhall/" . | xargs sed -i 's#https://USERNAME.github.io/rethink-ravenhall/#https://YOURNAME.github.io/rethink-ravenhall/#g'
 ```
 
 You will also need to:
