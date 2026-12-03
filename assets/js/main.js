@@ -60,4 +60,33 @@
         .catch(function () { status.textContent = 'Sorry, we could not send that. Please check your connection and try again.'; });
     });
   });
+
+  // Photo gallery: simple lightbox using the native <dialog>. Without JS (or dialog support) the links just open the larger photo.
+  var links = Array.prototype.slice.call(document.querySelectorAll('a[data-lightbox]'));
+  if (links.length && typeof HTMLDialogElement === 'function') {
+    var dlg = document.createElement('dialog');
+    dlg.className = 'lightbox';
+    dlg.setAttribute('aria-label', 'Photo viewer');
+    dlg.innerHTML = '<figure><img alt="" width="1200" height="800"><figcaption></figcaption>' +
+      '<div class="lb-actions"><button type="button" data-prev>Previous</button><button type="button" data-next>Next</button><button type="button" data-close>Close</button></div></figure>';
+    document.body.appendChild(dlg);
+    var big = dlg.querySelector('img'), cap = dlg.querySelector('figcaption'), cur = 0, opener = null;
+    var show = function (i) {
+      cur = (i + links.length) % links.length;
+      var a = links[cur], im = a.querySelector('img'), fc = a.parentNode.querySelector('figcaption');
+      big.src = a.href; big.alt = im ? im.alt : '';
+      cap.textContent = (fc ? fc.textContent + ' ' : '') + 'Photo: Karthik, Mt Atkinson Advocacy Forum, Dec 2026. (' + (cur + 1) + ' of ' + links.length + ')';
+    };
+    links.forEach(function (a, i) {
+      a.addEventListener('click', function (e) { e.preventDefault(); opener = a; show(i); dlg.showModal(); });
+    });
+    dlg.querySelector('[data-prev]').addEventListener('click', function () { show(cur - 1); });
+    dlg.querySelector('[data-next]').addEventListener('click', function () { show(cur + 1); });
+    dlg.querySelector('[data-close]').addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') show(cur - 1); else if (e.key === 'ArrowRight') show(cur + 1);
+    });
+    dlg.addEventListener('close', function () { if (opener) opener.focus(); });
+  }
 })();

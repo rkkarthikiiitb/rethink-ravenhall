@@ -199,3 +199,43 @@ h3{font-size:1.2rem;margin:1.2em 0 .4em}
 @media print{.site-header,.site-footer,.cta-band,.skip-link,.no-print,.hero{display:none}.letter{border:0;padding:0}body{background:#fff}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 @media (forced-colors:active){.btn{border:2px solid ButtonText}.tile,.card{border:1px solid CanvasText}}
+
+/* ---------- home hero with the Mt Atkinson photo ---------- */
+.hero-home{background:var(--pistachio-900)}
+.hero-home::after{background:url(../img/hero-edge.svg) center bottom/100% 100% no-repeat;height:3rem;z-index:2}
+.hero-photo{position:absolute;left:0;right:0;bottom:0;width:100%;height:21rem;object-fit:cover;object-position:50% 62%;z-index:0;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 48%);mask-image:linear-gradient(180deg,transparent 0,#000 48%)}
+.hero-home{padding-bottom:15.5rem}
+.hero-credit{position:absolute;z-index:3;right:.75rem;bottom:3.4rem;margin:0;max-width:calc(100% - 1.5rem);padding:.3rem .6rem;border-radius:6px;background:rgba(28,35,5,.78);color:var(--pistachio-50);font-size:.78rem;line-height:1.35}
+@media (min-width:48rem){
+  .hero-home{padding:5.5rem 0 12rem}
+  .hero-home::before{display:block;inset:0;right:auto;top:0;width:auto;aspect-ratio:auto;border-radius:0;opacity:1;left:0;right:0;bottom:0;z-index:1;background:linear-gradient(90deg,rgba(28,35,5,.94) 0,rgba(28,35,5,.9) calc(max(0px,(100vw - 72rem)/2) + 47rem),rgba(28,35,5,.12) calc(max(0px,(100vw - 72rem)/2) + 74rem),rgba(28,35,5,.05) 100%)}
+  .hero-photo{top:0;height:100%;object-position:50% 52%;-webkit-mask-image:none;mask-image:none}
+  .hero-credit{bottom:3.6rem;font-size:.82rem;max-width:30rem}
+}
+
+/* ---------- photo figures and gallery ---------- */
+.photo{margin:1.2rem 0}
+.photo img{display:block;width:100%;height:auto;border-radius:12px;background:var(--pistachio-200)}
+.photo figcaption{font-size:.92rem;line-height:1.5;margin-top:.5rem;color:var(--pistachio-800)}
+.photo .credit{display:block;color:var(--pistachio-700);font-size:.85rem}
+.gallery{list-style:none;margin:1.2rem 0;padding:0;display:grid;gap:1rem;grid-template-columns:1fr 1fr}
+@media (min-width:56rem){.gallery{grid-template-columns:repeat(3,1fr);gap:1.2rem}}
+.gallery li{margin:0}
+.gallery a{display:block;position:relative;border-radius:12px;overflow:hidden;border:3px solid transparent}
+.gallery a:hover{border-color:var(--pistachio-500)}
+.gallery img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--pistachio-200)}
+.gallery figcaption{font-size:.88rem;line-height:1.4;margin-top:.4rem;color:var(--pistachio-800)}
+.gallery a::after{content:"Enlarge";position:absolute;right:.4rem;bottom:.4rem;background:rgba(28,35,5,.82);color:var(--pistachio-50);font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.2rem .5rem;border-radius:999px}
+.lightbox{border:0;padding:0;background:transparent;max-width:min(96vw,60rem);max-height:96vh;color:var(--pistachio-50);overflow:visible}
+.lightbox::backdrop{background:rgba(28,35,5,.92)}
+.lightbox figure{margin:0;background:var(--pistachio-900);border-radius:12px;padding:.75rem;max-height:94vh;overflow:auto}
+.lightbox img{display:block;margin:0 auto;max-width:100%;max-height:72vh;width:auto;height:auto;border-radius:8px}
+.lightbox figcaption{padding:.7rem .25rem 0;font-size:.95rem;line-height:1.5}
+.lightbox .lb-actions{display:flex;gap:.6rem;flex-wrap:wrap;padding:.7rem .25rem .1rem}
+.lightbox button{min-height:44px;min-width:44px;padding:0 1.1rem;border-radius:999px;border:2px solid var(--pistachio-200);background:transparent;color:var(--pistachio-50);font:inherit;font-weight:700;cursor:pointer}
+.lightbox button:hover{background:var(--pistachio-700)}
+.lightbox :focus-visible{outline-color:var(--pistachio-50);box-shadow:0 0 0 3px var(--pistachio-900)}
+.photo.crop img{aspect-ratio:4/3;object-fit:cover;object-position:50% 50%}
+.lead-sm{font-size:1.1rem;max-width:46rem}
+.gallery figure{margin:0}
+.hero-home .kicker{max-width:44rem}

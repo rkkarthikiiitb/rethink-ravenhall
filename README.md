@@ -27,7 +27,7 @@ privacy.html          Privacy statement
 sitemap.xml, robots.txt, .nojekyll
 assets/css/style.css  All styles (palette and accessibility notes at the top)
 assets/js/main.js     Optional enhancements
-assets/img/           Logo set (see "Logo and palette" below), favicons, apple-touch-icon, og-image.png (1200x630), hero-hills.svg (header illustration)
+assets/img/           Logo set (see "Logo and palette" below), favicons, apple-touch-icon, og-image.jpg (1200x630), hero-hills.svg and hero-edge.svg (header illustrations), photos/ (web-sized photos)
 tools/make_logo.py    Optional: regenerates the logo SVGs/PNGs/favicons/OG image (not needed to run or deploy the site)
 assets/docs/          Letter template (.docx and .txt) and Cleanaway's MRL Central fact sheet (Nov 2026)
 ```
@@ -63,8 +63,14 @@ You will also need to:
 ## Logo and palette
 
 * Colours are the "Pistachio" ramp (hue 112): `--pistachio-50` to `--pistachio-900` at the top of `assets/css/style.css`, with the contrast ratios noted there. Use 900/800/700 for text on light backgrounds, 50/100 for text on 900/800/700 and on 600. Do not use 500 or lighter for body text.
-* Logo files in `assets/img/`: `logo-lockup.svg` (mark and wordmark, for light backgrounds), `logo-lockup-light.svg` (for dark backgrounds, used in the header and footer), `logo-mark.svg` and `logo-mark-light.svg` (mark only), matching `.png` files, `favicon.svg`, `favicon.ico`, `favicon-32.png`, `icon-192.png`, `apple-touch-icon.png` and `og-image.png`.
+* Logo files in `assets/img/`: `logo-lockup.svg` (mark and wordmark, for light backgrounds), `logo-lockup-light.svg` (for dark backgrounds, used in the header and footer), `logo-mark.svg` and `logo-mark-light.svg` (mark only), matching `.png` files, `favicon.svg`, `favicon.ico`, `favicon-32.png`, `icon-192.png`, `apple-touch-icon.png` and `og-image.jpg`.
 * To tweak the logo, edit `tools/make_logo.py` and run `python3 tools/make_logo.py` (needs fontTools, Pillow, Playwright and the Open Sauce Sans fonts).
+
+## Photos
+
+* Photos live in `assets/img/photos/` as `.webp`, one large (1200 or 1600 px wide) and one small (600 or 800 px) version of each, with EXIF/GPS metadata removed. Keep each file under about 250 KB and give it a descriptive name.
+* Home uses `ravenhall-view-mt-atkinson-4-*` as the hero. The gallery is the "The view from Mt Atkinson" section on `problem.html`, and one photo is used on `affected.html`.
+* Every photo needs real alt text describing what is visible, a caption that does not overclaim, and a credit line. To add one, copy a `<li>` in the gallery in `problem.html`; links with `data-lightbox` open in the simple viewer in `assets/js/main.js`.
 
 ## Set up the sign-up form (Formspree)
 
@@ -120,7 +126,7 @@ Also update the `<lastmod>` dates in `sitemap.xml` for the pages you changed.
 
 * Each page has a unique `<title>` and meta description containing local keywords (Ravenhall landfill, Tarneit, Mt Atkinson, Deanside, Caroline Springs, Burnside).
 * `sitemap.xml` lists all public pages, and `robots.txt` points to it. After launch, add the site to Google Search Console and submit `sitemap.xml`.
-* `assets/img/og-image.png` (1200×630) is the designed social image. If you replace it, keep the same file name, or update the `og:image` and `twitter:image` tags.
+* `assets/img/og-image.jpg` (1200×630) is the designed social image. If you replace it, keep the same file name, or update the `og:image` and `twitter:image` tags.
 
 ## Accessibility checklist (keep it this way)
 

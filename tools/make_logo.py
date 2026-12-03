@@ -82,18 +82,23 @@ def build_pngs(w):
         fd = FONTDIR
         font = lambda n, wt: f"@font-face{{font-family:OS;font-weight:{wt};src:url('file://{fd}/{n}')}}"
         html = f'''<style>{font("OpenSauceSans-Regular.ttf",400)}{font("OpenSauceSans-ExtraBold.ttf",800)}
-body{{margin:0;width:1200px;height:630px;position:relative;overflow:hidden;font-family:OS,sans-serif;background:linear-gradient({P[900]},{P[800]} 60%,{P[700]})}}
-.sun{{position:absolute;right:140px;top:70px;width:200px;height:200px;border-radius:50%;background:{P[200]};opacity:.2}}
-.hills{{position:absolute;left:0;bottom:0;width:1200px;height:230px}}
+body{{margin:0;width:1200px;height:630px;position:relative;overflow:hidden;font-family:OS,sans-serif;background:{P[900]}}}
+.photo{{position:absolute;inset:0;width:1200px;height:630px;object-fit:cover;object-position:50% 62%}}
+.shade{{position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,35,5,.95) 0,rgba(28,35,5,.9) 60%,rgba(28,35,5,.35) 100%)}}
+.credit{{position:absolute;right:24px;bottom:18px;font-size:18px;color:{P[50]};background:rgba(28,35,5,.7);padding:4px 10px;border-radius:6px}}
 .t{{position:absolute;left:80px;top:70px;color:{P[50]}}}
 .t img{{height:96px}}
 .t h1{{font-weight:800;font-size:66px;line-height:1.08;margin:44px 0 16px;max-width:1000px;letter-spacing:-.5px}}
 .t p{{font-size:30px;margin:0;color:{P[200]}}}</style>
-<div class="sun"></div>
-<img class="hills" src="{svgfile("hero-hills.svg")}">
+<img class="photo" src="{'file://' + os.path.abspath(os.path.join(OUT, 'photos', 'ravenhall-view-mt-atkinson-4-1600.webp'))}">
+<div class="shade"></div>
+<div class="credit">Photo: Karthik, Mt Atkinson Advocacy Forum, Dec 2026</div>
 <div class="t"><img src="{svgfile("logo-lockup-light.svg")}"><h1>No further expansion. A public nature reserve.</h1><p>A community campaign by the Mt Atkinson Advocacy Forum</p></div>'''
-        shot(html, 1200, 630, 'og-image.png', False)
+        shot(html, 1200, 630, 'og-image-tmp.png', False)
         b.close()
+    og = Image.open(os.path.join(OUT, 'og-image-tmp.png')).convert('RGB')
+    og.save(os.path.join(OUT, 'og-image.jpg'), quality=84, optimize=True, progressive=True)
+    os.unlink(os.path.join(OUT, 'og-image-tmp.png'))
     m = Image.open(os.path.join(OUT, 'logo-mark.png')).convert('RGBA')
     m.save(os.path.join(OUT, 'favicon.ico'), sizes=[(16,16),(32,32),(48,48)])
 
