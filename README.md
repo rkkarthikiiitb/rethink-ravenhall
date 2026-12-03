@@ -43,11 +43,11 @@ assets/docs/          Letter template (.docx and .txt) and Cleanaway's MRL Centr
    ```
 3. On GitHub, open **Settings > Pages**.
 4. Under **Build and deployment**, set **Source** to **Deploy from a branch**. Choose branch **`main`** and folder **`/ (root)`**, then click **Save**.
-5. After a minute or two the site will be live at `https://rkkarthikiiitb.github.io/rethink-ravenhall/`.
+5. After a minute or two the site will be live at `https://rethinkravenhall.au/`.
 
 ### Set your real address (canonical URLs, sitemap, social tags)
 
-Every page includes the placeholder base URL `https://rkkarthikiiitb.github.io/rethink-ravenhall/` in its `<link rel="canonical">`, Open Graph and Twitter tags, in `sitemap.xml`, `robots.txt`, the share links on `get-involved.html` and the letter template. Find and replace it everywhere:
+Every page includes the placeholder base URL `https://rethinkravenhall.au/` in its `<link rel="canonical">`, Open Graph and Twitter tags, in `sitemap.xml`, `robots.txt`, the share links on `get-involved.html` and the letter template. Find and replace it everywhere:
 
 ```bash
 grep -rl "USERNAME.github.io/rethink-ravenhall/" . | xargs sed -i 's#https://USERNAME.github.io/rethink-ravenhall/#https://YOURNAME.github.io/rethink-ravenhall/#g'
@@ -111,14 +111,14 @@ Also update the `<lastmod>` dates in `sitemap.xml` for the pages you changed.
 2. In the new file:
    * Replace `POST TITLE` (in `<title>`, `og:title`, `twitter:title` and `<h1>`) and `ONE-SENTENCE DESCRIPTION` (in `description`, `og:description` and `twitter:description`).
    * Set the date in `<time datetime="YYYY-MM-DD">D Month YYYY</time>`.
-   * Change the canonical and `og:url` to `https://rkkarthikiiitb.github.io/rethink-ravenhall/updates/YYYY-MM-DD-short-title.html`.
+   * Change the canonical and `og:url` to `https://rethinkravenhall.au/updates/YYYY-MM-DD-short-title.html`.
    * **Delete** the line `<meta name="robots" content="noindex">`.
    * Write the post and link every fact to a source.
    * Set the call-to-action band at the bottom to the post's one action (sign, share or attend).
 3. In `updates/index.html`, add a new `<li class="post-item">…</li>` at the **top** of the "Latest updates" list. Copy an existing one and change the link, title, date and summary. If the post marks a key date, add it to the "Key dates so far" timeline too.
 4. In `sitemap.xml`, add:
    ```xml
-   <url><loc>https://rkkarthikiiitb.github.io/rethink-ravenhall/updates/YYYY-MM-DD-short-title.html</loc><lastmod>YYYY-MM-DD</lastmod></url>
+   <url><loc>https://rethinkravenhall.au/updates/YYYY-MM-DD-short-title.html</loc><lastmod>YYYY-MM-DD</lastmod></url>
    ```
 5. Update the "Last updated" date (see above), commit and push. GitHub Pages republishes automatically.
 
