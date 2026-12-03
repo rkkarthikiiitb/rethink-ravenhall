@@ -1,6 +1,6 @@
 # Rethink Ravenhall
 
-The campaign website of the **Mt Atkinson Advocacy Forum (MAAF)**. The campaign calls for no further expansion of the Ravenhall landfill (Melbourne Regional Landfill), a suspension of operations, and rehabilitation of the site as a public nature reserve.
+The website of **Rethink Ravenhall**, an independent community campaign for the communities around the Ravenhall landfill: Tarneit, Mt Atkinson, Truganina, Deer Park, Caroline Springs, Deanside, Ravenhall and Burnside. It is not run by, or branded as, any existing organisation, and it is strictly non-partisan: it asks every elected representative, of any party or none, to act. The campaign calls for no further expansion of the Ravenhall landfill (Melbourne Regional Landfill), a suspension of operations, and rehabilitation of the site as a public nature reserve.
 
 The site is plain HTML, CSS and JavaScript, with no build step, no framework and no backend, and it is designed for **GitHub Pages**. Every page works without JavaScript. The small `assets/js/main.js` only adds the mobile menu toggle, share and copy-link buttons, the print button and in-page form submission.
 
@@ -76,7 +76,7 @@ You will also need to:
 
 GitHub Pages can't process forms, so the sign-up form posts to **Formspree** (free tier).
 
-1. Create a free account at <https://formspree.io> using the MAAF email address.
+1. Create a free account at <https://formspree.io> using the campaign email address.
 2. Create a new form. Formspree gives you an endpoint like `https://formspree.io/f/abcdwxyz`.
 3. In `get-involved.html`, replace `YOUR_FORM_ID` in `action="https://formspree.io/f/YOUR_FORM_ID"` with your ID.
 4. Submit a test entry and confirm it in the Formspree dashboard. Add the live site's domain under the form's allowed domains.
@@ -92,7 +92,7 @@ Until the ID is set, the form shows a "not connected yet" message instead of sen
 * The header navigation and footer are repeated in every page. If you change them, change them in **all** `.html` files. A find-and-replace across files works well.
 * **Citations:** facts link to numbered entries on `sources.html` like `<sup class="cites"><a class="cite" href="sources.html#cw-mrlcentral">[1]</a></sup>`. To add a new source, add an `<li id="short-id">` to the list on `sources.html`, then link to `sources.html#short-id`. Don't renumber existing sources. Give a new one the next number.
 * **Placeholders** use `<div class="placeholder">PLACEHOLDER: …</div>` (block) or `<span class="ph-inline">[PLACEHOLDER: …]</span>` (inline). Search for `PLACEHOLDER` to find them all. Remove them as you supply real content.
-* **Photos:** put them in `assets/img/`, use only photos MAAF owns or has permission to use, and always write `alt="…"` describing what the photo actually shows. Resize to about 1600px wide or less and compress them.
+* **Photos:** put them in `assets/img/`, use only photos the campaign owns or has permission to use, and always write `alt="…"` describing what the photo actually shows. Resize to about 1600px wide or less and compress them.
 * **One action per page:** each page ends with one green call-to-action band (`<aside class="cta-band">`). Keep it to one button.
 
 ### Update the "Last updated" date

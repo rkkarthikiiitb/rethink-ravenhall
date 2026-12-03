@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Regenerates the Rethink Ravenhall logo set in assets/img/ (SVG + PNG + ICO + OG image).
 Needs: python3, fontTools, Pillow, playwright (+ Chromium) and the Open Sauce Sans fonts (OFL).
-Not needed to run or deploy the site. Usage: python3 tools/make_logo.py
+Not needed to run or deploy the site. Usage: python3 tools/make_logo.py  (add --og-only to rebuild just og-image.jpg)
 The wordmark is converted to outlines so the SVGs do not depend on installed fonts."""
 import os, sys, base64
 from fontTools.ttLib import TTFont
@@ -61,7 +61,7 @@ def build_pngs(w):
     from PIL import Image
     def svgfile(n): return 'file://' + os.path.abspath(os.path.join(OUT, n))
     with sync_playwright() as p:
-        b = p.chromium.launch()
+        b = p.chromium.launch(executable_path=os.environ.get('RR_CHROME') or None, args=['--no-sandbox'])  # set RR_CHROME=/usr/bin/google-chrome if Playwright's own browser is missing
         def shot(html, W, H, out, transparent=True):
             import tempfile
             pg = b.new_page(viewport={'width': W, 'height': H})
@@ -70,14 +70,16 @@ def build_pngs(w):
             pg.screenshot(path=os.path.join(OUT, out), omit_background=transparent); pg.close()
         def img(n, W, H, out):
             shot(f'<body style="margin:0;background:transparent"><img src="{svgfile(n)}" width="{W}" height="{H}" style="display:block">', W, H, out)
-        img('logo-mark.svg', 512, 512, 'logo-mark.png')
-        img('logo-mark-light.svg', 512, 512, 'logo-mark-light.png')
-        img('favicon.svg', 32, 32, 'favicon-32.png')
-        img('favicon.svg', 192, 192, 'icon-192.png')
-        img('logo-lockup.svg', w*8, 512, 'logo-lockup.png')
-        img('logo-lockup-light.svg', w*8, 512, 'logo-lockup-light.png')
-        # apple-touch-icon: opaque square (iOS does not allow transparency)
-        shot(f'<body style="margin:0;background:{P[900]}"><div style="width:180px;height:180px;display:grid;place-items:center"><img src="{svgfile("logo-mark-light.svg")}" width="140" height="140"></div>', 180, 180, 'apple-touch-icon.png', False)
+        OG_ONLY = '--og-only' in sys.argv
+        if not OG_ONLY:
+          img('logo-mark.svg', 512, 512, 'logo-mark.png')
+          img('logo-mark-light.svg', 512, 512, 'logo-mark-light.png')
+          img('favicon.svg', 32, 32, 'favicon-32.png')
+          img('favicon.svg', 192, 192, 'icon-192.png')
+          img('logo-lockup.svg', w*8, 512, 'logo-lockup.png')
+          img('logo-lockup-light.svg', w*8, 512, 'logo-lockup-light.png')
+          # apple-touch-icon: opaque square (iOS does not allow transparency)
+          shot(f'<body style="margin:0;background:{P[900]}"><div style="width:180px;height:180px;display:grid;place-items:center"><img src="{svgfile("logo-mark-light.svg")}" width="140" height="140"></div>', 180, 180, 'apple-touch-icon.png', False)
         # OG image 1200x630
         fd = FONTDIR
         font = lambda n, wt: f"@font-face{{font-family:OS;font-weight:{wt};src:url('file://{fd}/{n}')}}"
@@ -92,15 +94,16 @@ body{{margin:0;width:1200px;height:630px;position:relative;overflow:hidden;font-
 .t p{{font-size:30px;margin:0;color:{P[200]}}}</style>
 <img class="photo" src="{'file://' + os.path.abspath(os.path.join(OUT, 'photos', 'ravenhall-view-mt-atkinson-4-1600.webp'))}">
 <div class="shade"></div>
-<div class="credit">Photo: Karthik, Mt Atkinson Advocacy Forum, Dec 2026</div>
-<div class="t"><img src="{svgfile("logo-lockup-light.svg")}"><h1>No further expansion. A public nature reserve.</h1><p>A community campaign by the Mt Atkinson Advocacy Forum</p></div>'''
+<div class="credit">Photo: Karthik, Dec 2026</div>
+<div class="t"><img src="{svgfile("logo-lockup-light.svg")}"><h1>No further expansion. A public nature reserve.</h1><p>An independent community campaign</p></div>'''
         shot(html, 1200, 630, 'og-image-tmp.png', False)
         b.close()
     og = Image.open(os.path.join(OUT, 'og-image-tmp.png')).convert('RGB')
     og.save(os.path.join(OUT, 'og-image.jpg'), quality=84, optimize=True, progressive=True)
     os.unlink(os.path.join(OUT, 'og-image-tmp.png'))
+    if '--og-only' in sys.argv: return
     m = Image.open(os.path.join(OUT, 'logo-mark.png')).convert('RGBA')
     m.save(os.path.join(OUT, 'favicon.ico'), sizes=[(16,16),(32,32),(48,48)])
 
 if __name__ == '__main__':
-    w = build_svgs(); build_pngs(w); print('done', w)
+    w = build_svgs() if '--og-only' not in sys.argv else 0; build_pngs(w); print('done', w)

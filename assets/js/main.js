@@ -75,7 +75,7 @@
       cur = (i + links.length) % links.length;
       var a = links[cur], im = a.querySelector('img'), fc = a.parentNode.querySelector('figcaption');
       big.src = a.href; big.alt = im ? im.alt : '';
-      cap.textContent = (fc ? fc.textContent + ' ' : '') + 'Photo: Karthik, Mt Atkinson Advocacy Forum, Dec 2026. (' + (cur + 1) + ' of ' + links.length + ')';
+      cap.textContent = (fc ? fc.textContent + ' ' : '') + 'Photo: Karthik, Dec 2026. (' + (cur + 1) + ' of ' + links.length + ')';
     };
     links.forEach(function (a, i) {
       a.addEventListener('click', function (e) { e.preventDefault(); opener = a; show(i); dlg.showModal(); });
