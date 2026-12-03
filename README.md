@@ -27,7 +27,8 @@ privacy.html          Privacy statement
 sitemap.xml, robots.txt, .nojekyll
 assets/css/style.css  All styles (palette and accessibility notes at the top)
 assets/js/main.js     Optional enhancements
-assets/img/           favicon.svg, og-image.png (placeholder social image, 1200x630)
+assets/img/           Logo set (see "Logo and palette" below), favicons, apple-touch-icon, og-image.png (1200x630), hero-hills.svg (header illustration)
+tools/make_logo.py    Optional: regenerates the logo SVGs/PNGs/favicons/OG image (not needed to run or deploy the site)
 assets/docs/          Letter template (.docx and .txt) and Cleanaway's MRL Central fact sheet (Nov 2026)
 ```
 
@@ -58,6 +59,12 @@ You will also need to:
 * Update `404.html`: it contains `<base href="/rethink-ravenhall/">` so its links work at any depth. Change this if your repository has a different name, or to `<base href="/">` on a custom domain.
 
 **Custom domain (optional, e.g. `rethinkravenhall.org.au`, which is not yet registered):** register the domain, then in **Settings > Pages > Custom domain** enter it. GitHub creates a `CNAME` file. Follow GitHub's DNS instructions, tick **Enforce HTTPS**, and replace the base URL as above with `https://rethinkravenhall.org.au/`.
+
+## Logo and palette
+
+* Colours are the "Pistachio" ramp (hue 112): `--pistachio-50` to `--pistachio-900` at the top of `assets/css/style.css`, with the contrast ratios noted there. Use 900/800/700 for text on light backgrounds, 50/100 for text on 900/800/700 and on 600. Do not use 500 or lighter for body text.
+* Logo files in `assets/img/`: `logo-lockup.svg` (mark and wordmark, for light backgrounds), `logo-lockup-light.svg` (for dark backgrounds, used in the header and footer), `logo-mark.svg` and `logo-mark-light.svg` (mark only), matching `.png` files, `favicon.svg`, `favicon.ico`, `favicon-32.png`, `icon-192.png`, `apple-touch-icon.png` and `og-image.png`.
+* To tweak the logo, edit `tools/make_logo.py` and run `python3 tools/make_logo.py` (needs fontTools, Pillow, Playwright and the Open Sauce Sans fonts).
 
 ## Set up the sign-up form (Formspree)
 
@@ -113,7 +120,7 @@ Also update the `<lastmod>` dates in `sitemap.xml` for the pages you changed.
 
 * Each page has a unique `<title>` and meta description containing local keywords (Ravenhall landfill, Tarneit, Mt Atkinson, Deanside, Caroline Springs, Burnside).
 * `sitemap.xml` lists all public pages, and `robots.txt` points to it. After launch, add the site to Google Search Console and submit `sitemap.xml`.
-* Replace `assets/img/og-image.png` (1200×630) with a final designed social image. Keep the same file name, or update the `og:image` and `twitter:image` tags.
+* `assets/img/og-image.png` (1200×630) is the designed social image. If you replace it, keep the same file name, or update the `og:image` and `twitter:image` tags.
 
 ## Accessibility checklist (keep it this way)
 
