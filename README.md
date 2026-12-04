@@ -6,13 +6,21 @@ The site is plain HTML, CSS and JavaScript, with no build step, no framework and
 
 > **Before you publish, work through `CONFIRM-LIST.md`.** It lists every fact still to confirm and every placeholder (styled yellow dashed boxes and `[PLACEHOLDER: …]` labels) that needs real content.
 
+## Independent, non-partisan campaign
+
+* Rethink Ravenhall is an independent community campaign. Do not brand it as any existing organisation, and do not name supporters unless the person running the campaign confirms them.
+* **Authorisation line (required before publishing political material in Victoria):** every page footer and the Contact page carry `[PLACEHOLDER: authorised by NAME, ADDRESS ...]`. Replace it with a real person's name and address in every HTML file (`grep -rl "authorised by NAME" .`).
+* `represent.html` lists every state district and council around the site from official sources (VEC enrolment data, VEC results, council websites). It names no party positions and no candidates. After the 2026 state election results are declared (writs due by 19 Dec 2026), replace each `[PLACEHOLDER: Member for ...]` with the declared Member's name, link their Parliament of Victoria page, and update the date in the note. Recheck councillor names each time (Melton's were read from a cached copy).
+* Political strategy never goes on the site.
+
 ## Files
 
 ```
 index.html            Home: one-line ask and one primary call to action
 problem.html          The Problem: footprint, proximity, odour/dust/litter/traffic
 vision.html           Our Vision: nature reserve and "what it could look like"
-affected.html         Who's Affected: one card per community
+affected.html         Who's Affected: one card per community (incl. Deer Park, Truganina, Caroline Springs)
+represent.html        Who represents you: state districts, councils, wards, councillors (non-partisan)
 get-involved.html     Sign-up form, share buttons, letter downloads, official process
 letter.html           Printable letter template
 updates/index.html    Updates list and key-dates timeline
