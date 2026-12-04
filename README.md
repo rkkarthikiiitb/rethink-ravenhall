@@ -4,7 +4,6 @@ The website of **Rethink Ravenhall**, an independent community campaign for the 
 
 The site is plain HTML, CSS and JavaScript, with no build step, no framework and no backend, and it is designed for **GitHub Pages**. Every page works without JavaScript. The small `assets/js/main.js` only adds the mobile menu toggle, share and copy-link buttons, the print button and in-page form submission.
 
-> **Before you publish, work through `CONFIRM-LIST.md`.** It lists every fact still to confirm and every placeholder (styled yellow dashed boxes and `[PLACEHOLDER: …]` labels) that needs real content.
 
 ## Independent, non-partisan campaign
 
