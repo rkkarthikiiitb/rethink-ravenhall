@@ -239,3 +239,18 @@ h3{font-size:1.2rem;margin:1.2em 0 .4em}
 .lead-sm{font-size:1.1rem;max-width:46rem}
 .gallery figure{margin:0}
 .hero-home .kicker{max-width:44rem}
+
+/* ---------- mobile hero polish (4 Dec 2026): shorter kicker, smaller type, compact button ---------- */
+.hero-places{display:none}
+@media (max-width:37.5rem){
+  .hero{padding:1.75rem 0 5.5rem}
+  .hero h1{font-size:1.7rem;line-height:1.15;margin:.15em 0 .35em}
+  .hero .lead{font-size:1.02rem;line-height:1.5}
+  .hero .kicker{font-size:.75rem;letter-spacing:.1em}
+  .kicker-places,.hero-home .lead-more{display:none}
+  .hero-home{padding:1.75rem 0 14rem}
+  .hero-home h1{font-size:1.8rem;line-height:1.12}
+  .hero-actions{margin:1rem 0 0}
+  .hero .btn-lg{min-height:48px;font-size:1rem;padding:.55rem 1.25rem}
+  .hero-places{display:block;font-size:.8rem;line-height:1.4;color:var(--on-deep-soft);margin:.75rem 0 0;max-width:22rem}
+}
